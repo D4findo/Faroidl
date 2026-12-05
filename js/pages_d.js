@@ -18,7 +18,7 @@ function renderReferensi() {
   sec.innerHTML =
     '<div class="ref-head"><div><div class="ch-tags"><span class="tag-green"><i class="bi bi-shield-lock"></i> ' + (sup ? 'SUPER ADMIN MASTER CONTROL' : (all ? 'TIM FAROIDL DAERAH' : 'AKSES LIHAT SAJA')) + '</span><span class="tag-gold"><i class="bi bi-patch-check"></i> I\'timad jumhur ulama</span></div>' +
       '<h1 class="h-display">Basis Aturan Faroidl &amp; ' + (all ? 'Manajemen Kelompok' : 'Acuan Perhitungan') + '</h1>' +
-      '<p class="muted">Konfigurasi aturan pembagian furudh, ashabah, hajb' + (all ? ', serta kelompok pengurus waris' : '') + ' yang tersinkron dengan Google Sheets &amp; Apps Script.</p></div>' +
+      '<p class="muted">Konfigurasi aturan pembagian furudh, ashabah, mahjub' + (all ? ', serta kelompok pengurus waris' : '') + ' yang tersinkron dengan Google Sheets &amp; Apps Script.</p></div>' +
       (sup ? '<div class="ref-act"><button class="btn-f btn-ghost-f" data-act="resetRef"><i class="bi bi-arrow-counterclockwise"></i> Pulihkan Aturan Default</button>' +
         '<button class="btn-f btn-ghost-f" data-act="importRef"><i class="bi bi-file-earmark-arrow-up"></i> Impor Aturan Excel</button>' +
         '<button class="btn-f btn-ghost-f" data-act="exportRef"><i class="bi bi-file-earmark-spreadsheet"></i> Ekspor (.xlsx)</button>' +

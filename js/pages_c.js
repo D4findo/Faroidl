@@ -56,10 +56,10 @@ function renderHitung() {
     (hasilStale(id) ? '<div class="note warn banner"><i class="bi bi-exclamation-triangle"></i> Referensi aturan berubah sejak hasil terakhir disimpan. Hasil di bawah memakai aturan saat ini. <button class="btn-f btn-sm btn-gold-f" data-act="refreshHasil">Perbarui hasil tersimpan</button></div>' : '') +
 
     '<div class="hitung-grid"><div class="hitung-main">' +
-      '<div class="card-f"><div class="sec-h"><div><h2 class="h-sec"><span class="sec-n">1</span> Penetapan Status Hubungan Waris &amp; Hajb</h2><p class="muted sm">Uji kelayakan nasab, ikatan perkawinan, serta penerapan hijab hirman/nuqsan.</p></div>' +
+      '<div class="card-f"><div class="sec-h"><div><h2 class="h-sec"><span class="sec-n">1</span> Penetapan Status Hubungan Waris &amp; Mahjub</h2><p class="muted sm">Uji kelayakan nasab, ikatan perkawinan, serta penerapan hijab hirman/nuqsan.</p></div>' +
         '<button class="btn-f btn-primary-f" data-act="addAhli"><i class="bi bi-person-plus"></i> Tambah Ahli Waris</button></div>' +
         (!res.ok ? '<div class="note warn"><i class="bi bi-exclamation-triangle"></i> ' + res.errors.map(esc).join(' ') + '</div>' : '') +
-        (ah.length ? '<div class="tbl-wrap"><table class="tbl resp"><thead><tr><th>Nama &amp; Hubungan Nasab</th><th>Kategori Syar\'i</th><th>Status Bagian / Hajb</th><th class="r">Aksi</th></tr></thead><tbody>' +
+        (ah.length ? '<div class="tbl-wrap"><table class="tbl resp"><thead><tr><th>Nama &amp; Hubungan Nasab</th><th>Kategori Syar\'i</th><th>Status Bagian / Mahjub</th><th class="r">Aksi</th></tr></thead><tbody>' +
           ahliRows.map((r, i) => '<tr class="' + (r.status === 'mahjub' || r.status === 'wafat' ? 'dim' : '') + '"><td data-label="Ahli Waris"><span class="av-n c' + ((colorIdx[r.ahliId] || 0) % 6) + '">' + String(i + 1).padStart(2, '0') + '</span> <b class="nm ' + (r.status === 'mahjub' || r.status === 'wafat' ? 'strike' : '') + '">' + esc(r.nama) + '</b><div class="muted sm">' + esc(r.hubunganLabel) + '</div></td>' +
             '<td data-label="Kategori">' + catBadge(r) + '</td>' +
             '<td data-label="Status"><b>' + esc(r.status === 'mahjub' ? 'Gugur (0 bagian)' : r.bagianLabel) + '</b>' + (r.alasan ? '<div class="muted sm">' + esc(r.alasan) + '</div>' : '') + '</td>' +
@@ -230,7 +230,7 @@ function ahliForm(k, a) {
   return '<form id="ahliForm" novalidate><label class="lbl">Nama ahli waris<input class="inp" name="Nama" maxlength="120" required value="' + esc(a ? a.Nama : '') + '" placeholder="Nama lengkap"></label>' +
     '<label class="lbl">Hubungan dengan pewaris<select class="sel w100" name="Hubungan">' + hubunganOptions(k, a ? a.Hubungan : 'anak_lk') + '</select></label>' +
     '<label class="lbl">Status<select class="sel w100" name="Status_Hidup"><option value="Hidup"' + (!a || a.Status_Hidup !== 'Wafat' ? ' selected' : '') + '>Hidup saat pewaris wafat</option><option value="Wafat"' + (a && a.Status_Hidup === 'Wafat' ? ' selected' : '') + '>Wafat lebih dahulu (tidak mewarisi)</option></select></label>' +
-    '<p class="muted sm">Untuk beberapa anak, saudara, atau istri, tambahkan satu per satu. Penghalang (hajb) diterapkan otomatis.</p><div class="form-err" id="afErr" role="alert" hidden></div></form>';
+    '<p class="muted sm">Untuk beberapa anak, saudara, atau istri, tambahkan satu per satu. Penghalang (mahjub) diterapkan otomatis.</p><div class="form-err" id="afErr" role="alert" hidden></div></form>';
 }
 function submitAhli(editId) {
   const k = curKasus(), f = $('#ahliForm'), err = $('#afErr'); if (!k || !f) return;
