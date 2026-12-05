@@ -25,7 +25,7 @@ function openMenu() { $('#sidebar').classList.add('open'); $('.sb-scrim').hidden
 function closeMenu() { $('#sidebar').classList.remove('open'); $('.sb-scrim').hidden = true; }
 
 function applyBranding() {
-  const nm = (S.D.pengaturan && S.D.pengaturan.nama_aplikasi) || 'Faroidl Cloud';
+  let nm = (S.D.pengaturan && S.D.pengaturan.nama_aplikasi) || 'TIM FAROIDL'; if (nm === 'Faroidl Cloud') nm = 'TIM FAROIDL';
   $('#sbTitle').textContent = nm; $('#ftName').textContent = nm; document.title = nm;
 }
 function showApp() {

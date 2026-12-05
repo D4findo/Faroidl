@@ -216,5 +216,5 @@ function sessionExpired() {
 }
 function showLogin() {
   $('#splash').hidden = true; $('#appView').hidden = true; $('#loginView').hidden = false;
-  const t = (S.D.pengaturan && S.D.pengaturan.nama_aplikasi) || 'Faroidl Cloud'; $('#loginTitle').textContent = t;
+  const t = (S.D.pengaturan && S.D.pengaturan.nama_aplikasi) || 'TIM FAROIDL'; $('#loginTitle').textContent = t === 'Faroidl Cloud' ? 'TIM FAROIDL' : t;
 }

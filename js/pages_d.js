@@ -50,7 +50,7 @@ function refTabRef(b) {
   if (S.ui.refPg > pages) S.ui.refPg = pages;
   const sl = list.slice((S.ui.refPg - 1) * per, S.ui.refPg * per);
   b.innerHTML = '<div class="card-f filters"><div class="f-row"><label class="search"><i class="bi bi-search"></i><input id="refQ" class="inp" type="search" placeholder="Cari hubungan, kondisi, atau dalil…" value="' + esc(S.ui.refQ) + '" aria-label="Cari aturan"></label>' +
-    '<div class="seg">' + ['Semua', 'Furudh', 'Ashabah', 'Hajb'].map(j => '<button class="seg-b' + (S.ui.refJenis === j ? ' on' : '') + '" data-act="refJenis" data-j="' + j + '">' + j + '</button>').join('') + '</div>' +
+    '<div class="seg">' + ['Semua', 'Furudh', 'Ashabah', 'Hajb'].map(j => '<button class="seg-b' + (S.ui.refJenis === j ? ' on' : '') + '" data-act="refJenis" data-j="' + j + '">' + (j === 'Hajb' ? 'Mahjub' : j) + '</button>').join('') + '</div>' +
     '<span class="live-note"><i class="dot-ok-i"></i> Perubahan langsung memengaruhi perhitungan real-time seluruh kelompok.</span></div></div>' +
     '<div class="card-f table-card"><div class="tbl-wrap"><table class="tbl resp tab-num"><thead><tr><th>ID Aturan</th><th>Hubungan Waris</th><th>Kondisi Syar\'i</th><th>Bagian Pecahan</th><th>Kategori</th><th>Dalil</th><th>Prioritas</th><th>Status</th>' + (sup ? '<th class="r">Aksi</th>' : '') + '</tr></thead><tbody>' +
     (sl.length ? sl.map(r => '<tr class="' + (r.Status_Aktif === 'Nonaktif' ? 'dim' : '') + '"><td data-label="ID" class="mono">' + esc(r.ID_Referensi) + '</td><td data-label="Hubungan"><b class="nm">' + esc(HUB_ATURAN_LABEL[r.Hubungan] || r.Hubungan) + '</b></td><td data-label="Kondisi" class="cond">' + esc(condLabelR(r)) + (r.Kondisi === 'MANUAL' ? ' <span class="tag-gold" title="Tidak dipakai mesin hitung otomatis">INFORMATIF</span>' : '') + '</td>' +
@@ -88,7 +88,7 @@ function refTabLog(b) {
 function refTabSet(b) {
   const p = S.D.pengaturan || {};
   b.innerHTML = '<div class="card-f"><h2 class="h-sec">Identitas Aplikasi</h2><form id="setForm" class="set-form" novalidate>' +
-    '<label class="lbl">Nama aplikasi<input class="inp" name="nama_aplikasi" maxlength="60" value="' + esc(p.nama_aplikasi || 'Faroidl Cloud') + '"></label>' +
+    '<label class="lbl">Nama aplikasi<input class="inp" name="nama_aplikasi" maxlength="60" value="' + esc(!p.nama_aplikasi || p.nama_aplikasi === 'Faroidl Cloud' ? 'TIM FAROIDL' : p.nama_aplikasi) + '"></label>' +
     '<label class="lbl">Nama lembaga (kop Berita Acara)<input class="inp" name="nama_lembaga" maxlength="120" value="' + esc(p.nama_lembaga || '') + '"></label>' +
     '<label class="lbl">URL logo (opsional)<input class="inp" name="logo_url" maxlength="200" value="' + esc(p.logo_url || '') + '" placeholder="https://…"></label>' +
     '<h2 class="h-sec sm" style="margin-top:.5rem">Catatan Kaki &amp; Tanda Tangan Berita Acara</h2>' +
