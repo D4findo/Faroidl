@@ -310,7 +310,7 @@ async function emailBA(btn) {
   const k = curKasus(); if (!k) return;
   if (!hasilOf(k.ID_Kasus).length) { toast('Hitung pembagian waris terlebih dahulu.', 'warn'); return; }
   busy(btn, true, 'Mengirim…');
-  try { await flushAll(); const r = await api('kirimSalinan', S.token, k.ID_Kasus, jadwalModel()); toast('Salinan dikirim ke ' + r.to, 'ok'); }
+  try { await flushAll(); const r = await api('kirimSalinan', S.token, k.ID_Kasus, buildBADoc(k, Object.assign(baDefaults(k), (S.ui.baOpt || {})[k.ID_Kasus] || {}))); toast('Salinan dikirim ke ' + r.to, 'ok'); }
   catch (e) { if (e.sesi) sessionExpired(); else toast('Gagal mengirim: ' + e.message, 'err'); }
   finally { busy(btn, false); }
 }

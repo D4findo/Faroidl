@@ -149,7 +149,7 @@ const ACT = {
     confirmBox('Hapus ahli waris?', '<b>' + esc(a.Nama) + '</b> akan dihapus dan hasil dihitung ulang.', 'Hapus', () => { S.D.ahli = S.D.ahli.filter(x => x.ID !== a.ID); commit(a.ID_Kasus, { now: true }); renderHitung(); toast('Ahli waris dihapus.', 'ok'); }, true);
   },
   refreshHasil() { const k = curKasus(); if (k) { commit(k.ID_Kasus, { now: true }); renderHitung(); toast('Hasil tersimpan diperbarui.', 'ok'); } },
-  downloadBA(el) { downloadBA(el); }, emailBA(el) { emailBA(el); },
+  downloadBA() { baDialog(); }, emailBA(el) { emailBA(el); },
 
   /* --- referensi --- */
   refTab(el) { S.ui.refTab = el.dataset.t; renderReferensi(); },

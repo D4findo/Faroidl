@@ -95,7 +95,9 @@ function refTabSet(b) {
     '<label class="lbl">Teks catatan kaki (kosongkan untuk teks bawaan)<textarea class="inp" name="ba_catatan" rows="3" maxlength="600" style="padding:.6rem .75rem;min-height:84px" placeholder="' + esc(BA_CATATAN_DEFAULT) + '">' + esc(p.ba_catatan || '') + '</textarea></label>' +
     '<div class="two"><label class="lbl">Jabatan penanda tangan<input class="inp" name="ba_ttd_jabatan" maxlength="80" value="' + esc(p.ba_ttd_jabatan || 'Tim Faroidl') + '"></label>' +
     '<label class="lbl">Nama penanda tangan (opsional)<input class="inp" name="ba_ttd_nama" maxlength="80" value="' + esc(p.ba_ttd_nama || '') + '"></label></div>' +
-    '<label class="lbl">Tempat penandatanganan (kosong = Desa pada kasus)<input class="inp" name="ba_ttd_tempat" maxlength="80" value="' + esc(p.ba_ttd_tempat || '') + '" placeholder="mis. Ketapang"></label>' +
+    '<label class="lbl">Daftar nama "Mengetahui Tim Faroidl Daerah" (satu nama per baris; kolom kiri-kanan otomatis)<textarea class="inp" name="ba_tim" rows="5" maxlength="400" style="padding:.6rem .75rem;min-height:110px" placeholder="Bp. H. Marmin&#10;Bp. Yahya&#10;Bp. Supriyanto">' + esc(p.ba_tim || '') + '</textarea></label>' +
+    '<label class="lbl">Teks penutup Berita Acara (kosong = teks bawaan; satu paragraf per baris)<textarea class="inp" name="ba_penutup" rows="4" maxlength="600" style="padding:.6rem .75rem;min-height:96px" placeholder="Demikian pembagian Faroidl yang bisa dilaksanakan…">' + esc(p.ba_penutup || '') + '</textarea></label>' +
+    '<label class="lbl">Tempat penandatanganan (kosong = Ketapang)<input class="inp" name="ba_ttd_tempat" maxlength="80" value="' + esc(p.ba_ttd_tempat || '') + '" placeholder="mis. Ketapang"></label>' +
     '<div><button type="button" class="btn-f btn-primary-f" data-act="savePeng"><i class="bi bi-save"></i> Simpan Pengaturan</button></div></form>' +
     '<p class="muted sm">ID Spreadsheet, ID folder Drive, dan salt sandi disimpan di Script Properties (bukan di sheet) demi keamanan.</p></div>';
 }
