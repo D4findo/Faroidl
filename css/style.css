@@ -230,3 +230,5 @@ fieldset.lbl { border: 0; padding: 0; } fieldset.lbl legend { font-size: 12px; f
 .jd-chips .chip b { color: var(--gold-dark); margin-right: .25rem; }
 .jadwal td.r, .jadwal td.c { white-space: nowrap; }
 .bm-row td { background: var(--gold-tint); }
+
+.install-btn { position: fixed; right: 14px; bottom: 14px; z-index: 60; display: inline-flex; align-items: center; gap: .4rem; border: 0; border-radius: 999px; padding: .65rem 1rem; background: var(--primary-container); color: #fff; font-weight: 600; font-size: 13px; box-shadow: 0 6px 18px rgba(0,0,0,.22); cursor: pointer; } .install-btn[hidden] { display: none; }
